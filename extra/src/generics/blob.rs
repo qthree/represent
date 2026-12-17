@@ -126,8 +126,13 @@ where
 // endregion
 // region: BigStr
 
-#[derive(Clone)]
 pub struct BigStr<LEN>(BigArr<u8, LEN>);
+
+impl<LEN> Clone for BigStr<LEN> {
+    fn clone(&self) -> Self {
+        Self(self.0.clone())
+    }
+}
 
 #[cfg_attr(
     feature = "serde",
