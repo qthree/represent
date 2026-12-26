@@ -52,6 +52,14 @@ impl<L, const MAX: usize> StrMax<L, MAX> {
         }
     }
 
+    pub fn try_from_vec(vec: Vec<u8>) -> Option<Self> {
+        if vec.len() <= MAX {
+            Some(Self::new_unchecked(vec))
+        } else {
+            None
+        }
+    }
+
     pub fn empty() -> Self {
         Self::new_unchecked(vec![])
     }
